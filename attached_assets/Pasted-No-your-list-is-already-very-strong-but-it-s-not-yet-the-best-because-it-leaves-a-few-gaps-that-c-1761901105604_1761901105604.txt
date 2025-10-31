@@ -1,0 +1,40 @@
+No—your list is already very strong, but it’s not yet “the best” because it leaves a few gaps that competitors (and reviewers) are starting to treat as table-stakes in 2025.  
+Below is a quick gap-analysis plus a handful of high-impact additions that would make the product indisputably best-in-class.
+
+--------------------------------------------------
+1. What you already nailed
+--------------------------------------------------
+- Block-slash command palette + nested sidebar = instantly familiar to Notion users.  
+- Poe-style chat drawer keeps context without breaking writing flow.  
+- Granular typography controls (kerning, ligatures, variable fonts) – most AI editors stop at bold/italic.  
+- Live AI style/grammar pass + block-level transform menu = huge time saver.  
+- Local-first auto-save + version snapshots = trust & offline safety.
+
+--------------------------------------------------
+2. Gaps that keep it from being “the best”
+--------------------------------------------------
+| Missing piece | Why it matters in 2025 | Inspo from market |
+|---------------|------------------------|-------------------|
+| **1. Multi-player AI cursors** | Google-docs-style live cursors + AI suggestions that *other* users can accept/reject in real time. | Lex  & Notion collaborative AI do this. |
+| **2. Semantic block search** | Natural-language query across *all* docs: “Find the OKR block where we targeted 20 % churn reduction” → jumps to exact block. | Notion AI Q&A  |
+| **3. AI voice-to-text transcription *inside* the editor** | Record a rambling thought → auto-transcribe → AI cleans & rewrites → inserts as blocks. | Sudowrite story-to-script  |
+| **4. Prompt versioning & marketplace** | Let power-users save/share slash-command prompts (e.g., “turn this into a PRD, add JTBD section”). Community library = network effects. | Type.ai prompt templates  |
+| **5. Citation engine** | One-click academic citations (APA/MLA/Chicago) that *auto-update* when AI rewrites. Critical for students/researchers. | Wordtune citations  |
+| **6. Whiteboard ↔ doc bidirectional sync** | Drop a sticky on an infinite canvas; it becomes a text block in the doc (and vice-versa). Visual thinkers love this. | AFFiNE whiteboard fusion  |
+| **7. Local LLM fallback** | If user is offline or privacy-paranoid, fall back to a small on-device model (e.g., Phi-3) for basic rewrites. No competitor does this well yet—huge differentiator. |
+| **8. Accessibility-first markup** | Export semantic HTML with ARIA roles; keyboard-only navigation for every block operation. Often overlooked, but enterprise buyers increasingly require WCAG 2.2 compliance. |
+
+--------------------------------------------------
+3. Tiny UX force-multipliers
+--------------------------------------------------
+- **“Ghost text” opacity slider** – let users dial down AI placeholder text to 20 % so it feels like a hint, not a takeover.  
+- **Cmd-K palette** for *AI* (not just blocks) – e.g., “rewrite last paragraph → more concise → academic tone” in one flow.  
+- **Auto-langdetect + translate block** – if user pastes Spanish, show a subtle “Translate to English?” chip inline; one click replaces block.  
+- **Export fidelity test button** – instant side-by-side PDF vs editor to catch font-overflow issues *before* the user leaves the app.
+
+--------------------------------------------------
+4. Put it together: the 30-second pitch
+--------------------------------------------------
+> “It’s Notion fused with Poe, but with Google-docs-grade multiplayer AI cursors, an offline-first local LLM, and a citation engine that keeps academics honest—plus the only block editor that lets you drop a whiteboard sketch and have it sync live into your prose.”
+
+Add those eight bullets above (especially #2, #3, #7) and you’ll move from “cool side-project” to “undeniable category killer.”

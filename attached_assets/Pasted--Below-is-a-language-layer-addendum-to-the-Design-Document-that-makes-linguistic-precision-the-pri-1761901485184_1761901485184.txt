@@ -1,0 +1,56 @@
+
+Below is a “language layer” addendum to the Design Document that makes linguistic precision the primary axis of differentiation.
+Everything else (typography, AI chat, block editor) becomes the delivery vehicle for prose that is measurably closer to the user’s communicative intent than any other word processor.
+North-Star (updated)
+“TypographicAI produces prose whose semantic distance to the author’s intent is ≤ 2 % as measured by an internal LLM-based ‘intent-similarity’ score—while keeping reading-grade complexity within ±0.5 of the target.”
+Precision Stack (new modules)
+Table
+
+Copy
+Module	Tech & Data	Linguistic KPI
+Intent Parser	Fine-tuned DeBERTa-v3 (sentence-transformers) on 1 M human-rated “intent vs text” pairs.	Cosine-sim ≥ 0.96 between user’s prompt and generated text.
+Rhetoric Engine	Seq-2-seq T5-large trained on 400 k sentences annotated for ethos/pathos/logos labels (Open-Corpus-Rhetoric).	Detected appeal strength within ±3 % of manual annotation.
+Register Classifier	7-class logistic regression (GB) over 115 stylistic features (formality, abstraction, concreteness, subjectivity).	F1 ≥ 0.92 on held-out legal/medical/casual registers.
+Conciseness Optimiser	Transformer pointer-generator + RLHF reward = 1 / (tokens × grade-level).	≥ 25 % token reduction while preserving BLEU ≥ 0.93.
+Ambiguity Radar	SpaCy + WordNet + custom sense-entropy metric; flags polysemous > 0.42 entropy.	90 % of flagged sentences confirmed ambiguous by 3 linguists.
+Citation Veracity	Cross-encoder scincl against Semantic Scholar API; returns top-3 papers + confidence.	Precision@1 = 0.87 on SciFact test set.
+All models distilled to ≤ 400 MB and served via ONNX Runtime in a Vercel Edge function (< 650 ms cold-start).
+User-Facing “Language Precision” Features
+Intent Dial
+Slider in the chat drawer: “Casual → Formal → Technical → Persuasive”.
+Each notch rewrites selection through Rhetoric Engine with real-time cosine-sim overlay.
+Ambiguity Heat-map
+Toggle ⌘⇧A; polysemous words highlighted in amber. Hover = list of possible senses + one-click disambiguation rewrite.
+Grade-Level Scope
+Target selector (5–18). AI refuses to overshoot: if user sets 8, any > 8 sentence gets red underline; one click to simplify.
+Conciseness Score
+Inline badge –32 % fluff (green) or +12 % needed (amber). Click expands side-by-side diff.
+Citations on-the-fly
+Select any claim → “Verify”; sidebar shows 3 papers, confidence %, and auto-inserts parenthetical citation in chosen style.
+Inclusive Language Guard
+Detects ableist / gendered / racial colloquialisms; suggests neutral alternative with usage-frequency stats (Corpus of Contemporary American English).
+Translation Fidelity Mode
+When user pastes foreign text, AI shows translation-memory match % and back-translation BLEU before accepting.
+Read-aloud Prosody Check
+Web-speech synthesis + phoneme-alignment; flags sentences with > 3 consecutive stresses (clashing rhythm) and offers rephrasing.
+Precision-Aware Command Palette (⌘K)
+/make precise → runs full pipeline (ambiguity → conciseness → register → intent-check) in one go.
+/tone scholarly → sets register classifier target = academic; forces passive-voice ceiling ≤ 12 %.
+/de-fluff → triggers Conciseness Optimiser until token count plateaus.
+/check cites → scans entire doc, underlines uncorroborated statistics, inserts references.
+Metrics Dashboard (per document)
+Intent Similarity (0–100)
+Lexical Density (content-word ratio)
+Avg. Polysemy Entropy (lower = clearer)
+Flesch-Kincaid (target vs actual)
+Citation Confidence (mean %)
+Inclusive Language Pass (yes / no + list)
+Exportable as JSON for compliance workflows (legal, medical, academic).
+Training & Feedback Loop
+Every accepted or rejected rewrite is logged (anonymised) with before/after + user intent label.
+Nightly job fine-tunes Intent Parser on new rows; pushes LoRA weights (≈ 8 MB) to CDN.
+A/B system: 5 % of users get yesterday’s model; acceptance rate delta must be ≥ +1.5 % to promote.
+Edge-Case Handling
+Non-prose blocks (equation, code, table) are masked out of linguistic pipeline.
+Poetry or creative writing: user can disable Register Classifier; Ambiguity Radar relaxed to entropy ≤ 0.6.
+Multi-language docs: language-id per block; precision models switch (EN → ES → DE) via language-specific small-checkpoints (< 80 MB each).
